@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<title>GlowUp AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#08120e;--panel:#10231b;--panel2:#183328;--green:#9fe0b7;--text:#f3f7f4;--muted:#b3c5bb;--line:#294638;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0c1d15,#07100c 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#0b1b14ee;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:#214b37;display:grid;place-items:center;color:var(--green);font-size:22px}
+h1{font-size:19px;margin:0;letter-spacing:.4px} .sub{color:var(--green);font-size:11px;letter-spacing:1.3px}
+main{max-width:720px;margin:auto;padding:18px 15px 100px}.hero{background:linear-gradient(135deg,#173a2b,#10231b);border:1px solid #315744;border-radius:22px;padding:20px;margin-bottom:16px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+h2{font-size:25px;margin:7px 0} p{color:var(--muted);line-height:1.5;margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0}
+.card h3{margin:0 0 10px;font-size:16px}.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #233d30}.step:first-of-type{border-top:0}
+input[type=checkbox]{accent-color:#8ed6a9;width:20px;height:20px;margin-top:1px;flex-shrink:0}
+label{line-height:1.35}.hint{font-size:12px;color:var(--muted)}
+button,.button{border:0;border-radius:12px;background:var(--green);color:#10251b;font-weight:750;padding:12px 15px;font-size:14px;cursor:pointer}
+button.secondary{background:#203d30;color:var(--text);border:1px solid #365744}button:active{transform:scale(.98)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1b14f5;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;backdrop-filter:blur(12px)}
+.navinner{max-width:720px;width:100%;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:var(--muted);padding:8px 9px;font-size:12px}nav button.active{color:var(--green);background:#183328}
+.view{display:none}.view.active{display:block}
+textarea,input[type=text]{width:100%;background:#091710;color:var(--text);border:1px solid #365744;border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:100px;resize:vertical} .chatbubble{background:#183328;padding:12px 14px;border-radius:14px;margin:10px 0;line-height:1.45;white-space:pre-wrap}
+.chatbubble.me{background:#244c38;margin-left:24px}.chatbubble.bot{margin-right:24px}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row button{flex-shrink:0}
+.photo{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:8px}
+.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}
+small{color:var(--muted)}.notice{border-left:3px solid var(--green);padding:10px 12px;background:#142a20;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.45}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#e0f4e7;color:#10251b;padding:10px 15px;border-radius:12px;display:none;z-index:20;font-weight:650}
+@media(min-width:600px){main{padding-top:24px}.grid{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>GLOWUP AI</h1><div class="sub">YOUR PERSONAL SKINCARE JOURNAL</div></div></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="eyebrow">Your skin journey</div><h2>Small habits. Real progress.</h2><p>Build a gentle routine, keep notes, and notice changes over time. No ratings, pressure, or expensive product lists.</p></div>
+ <div class="grid">
+  <div class="card"><div class="eyebrow">Today</div><h2 id="streak">0</h2><p>routine days checked off</p></div>
+  <div class="card"><div class="eyebrow">Journal</div><h2 id="photoCount">0</h2><p>progress entries saved</p></div>
+ </div>
+ <div class="card"><h3>☀️ Morning routine</h3>
+  <div class="step"><input type="checkbox" id="m1"><label for="m1"><b>Cleanse gently</b><br><span class="hint">Use your BASED cleanser with fingertips and lukewarm water. No scrubbing.</span></label></div>
+  <div class="step"><input type="checkbox" id="m2"><label for="m2"><b>Moisturize</b><br><span class="hint">Apply a thin layer of your BASED moisturizer. Leave it on.</span></label></div>
+  <div class="step"><input type="checkbox" id="m3"><label for="m3"><b>Protect</b><br><span class="hint">Apply broad-spectrum SPF 30+ sunscreen.</span></label></div>
+ </div>
+ <div class="card"><h3>🌙 Evening routine</h3>
+  <div class="step"><input type="checkbox" id="n1"><label for="n1"><b>Cleanse gently</b><br><span class="hint">Wash off the day's sweat and sunscreen. Don't scrub bumps.</span></label></div>
+  <div class="step"><input type="checkbox" id="n2"><label for="n2"><b>Moisturize</b><br><span class="hint">Apply your BASED moisturizer and leave it on.</span></label></div>
+ </div>
+ <div class="notice">Keep the routine simple for now. Pause a product if it causes burning, swelling, or a rash. Ask a trusted adult or healthcare professional if irritation continues.</div>
+</section>
+
+<section id="journal" class="view">
+ <div class="hero"><div class="eyebrow">Private on this device</div><h2>Progress journal 📷</h2><p>Photos are stored in this browser on your phone. Take them in similar lighting if you choose to compare. Daily photos aren't necessary; weekly is plenty.</p></div>
+ <div class="card"><h3>Add an entry</h3>
+  <label class="hint" for="photoInput">Optional photo</label><input id="photoInput" type="file" accept="image/*" capture="user" style="display:block;margin:10px 0;color:var(--muted)">
+  <label class="hint" for="note">How is your skin feeling? (optional)</label><textarea id="note" placeholder="For example: felt comfortable today; noticed dryness after cleansing..."></textarea>
+  <button id="saveEntry" style="margin-top:12px">Save journal entry</button>
+ </div>
+ <div id="entries" class="card"><h3>Your entries</h3><p>No entries yet. Add one whenever you want.</p></div>
+</section>
+
+<section id="chat" class="view">
+ <div class="hero"><div class="eyebrow">Skincare helper</div><h2>Ask your coach 💬</h2><p>Get general routine guidance. This helper works offline with built-in tips; it isn't a dermatologist or a medical diagnosis.</p></div>
+ <div class="card">
+  <div id="chatlog"><div class="chatbubble bot">Hi! Tell me what's going on with your skin or ask about your routine. I'll keep suggestions gentle and budget-friendly.</div></div>
+  <textarea id="chatInput" placeholder="Ask about cleanser, moisturizer, bumps, sunscreen..."></textarea>
+  <div class="row" style="margin-top:9px"><button id="sendChat">Send</button><button class="secondary" id="openChatGPT">Chat with ChatGPT</button></div>
+  <p class="hint">“Chat with ChatGPT” opens ChatGPT separately. This app can't embed the live ChatGPT service without a paid/secured API connection.</p>
+ </div>
+</section>
+
+<section id="tips" class="view">
+ <div class="hero"><div class="eyebrow">Gentle guidance</div><h2>Skin basics 🌿</h2><p>Consistency beats a complicated routine.</p></div>
+ <div class="card"><h3>For oily or bumpy skin</h3><p>• Cleanse gently up to twice daily and after sweating.<br>• Choose products labelled non-comedogenic if possible.<br>• Avoid picking, rough scrubs, and repeated exfoliation.<br>• Give a simple routine several weeks to settle.</p></div>
+ <div class="card"><h3>About your cheek bumps</h3><p>Tiny skin-coloured bumps can have different causes, including clogged pores or milia. A photo or description can't confirm which. If they persist, hurt, spread, or concern you, ask a healthcare professional.</p></div>
+ <div class="card"><h3>Keep expectations kind</h3><p>Skin has pores and texture. Lighting, weather, and normal changes can affect how it looks. The goal is comfortable, healthy skin—not a perfect face.</p></div>
+ <div class="card"><h3>Privacy</h3><p>Your journal photos and notes stay in this browser's local storage on this device. They are not uploaded to a server. Clearing browser data or uninstalling/resetting the app may erase them. Avoid saving photos you wouldn't want someone with access to your phone to see.</p><button class="secondary" id="exportData">Export journal backup</button> <button class="secondary" id="clearData">Delete journal data</button></div>
+</section>
+</main>
+<nav><div class="navinner">
+ <button class="active" data-tab="home">⌂<br>Home</button><button data-tab="journal">▣<br>Journal</button><button data-tab="chat">✧<br>Chat</button><button data-tab="tips">☘<br>Tips</button>
+</div></nav>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function load(key, fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,val){localStorage.setItem(key,JSON.stringify(val))}
+function switchTab(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+let checks=load('checks',{});
+['m1','m2','m3','n1','n2'].forEach(id=>{const el=$(id);el.checked=!!(checks[today()]||{})[id];el.addEventListener('change',()=>{checks[today()]??={};checks[today()][id]=el.checked;save('checks',checks);updateStats()})});
+function updateStats(){const done=Object.values(checks).filter(day=>Object.values(day).some(Boolean)).length;$('streak').textContent=done;$('photoCount').textContent=load('entries',[]).length}
+let entries=load('entries',[]);
+function renderEntries(){entries=load('entries',[]);const box=$('entries');box.innerHTML='<h3>Your entries</h3>';if(!entries.length){box.innerHTML+='<p>No entries yet. Add one whenever you want.</p>';return}entries.slice().reverse().forEach(e=>{const d=document.createElement('div');d.className='entry';const date=document.createElement('b');date.textContent=e.date;d.appendChild(date);if(e.note){const p=document.createElement('p');p.textContent=e.note;d.appendChild(p)}if(e.photo){const img=document.createElement('img');img.className='photo';img.src=e.photo;img.alt='Your journal photo';d.appendChild(img)}const del=document.createElement('button');del.className='secondary';del.textContent='Delete entry';del.onclick=()=>{entries=entries.filter(x=>x.id!==e.id);save('entries',entries);renderEntries();updateStats()};d.appendChild(del);box.appendChild(d)})}
+$('saveEntry').onclick=()=>{const file=$('photoInput').files[0],note=$('note').value.trim();const finish=photo=>{entries=load('entries',[]);entries.push({id:Date.now(),date:today(),note,photo});save('entries',entries);$('note').value='';$('photoInput').value='';renderEntries();updateStats();toast('Journal entry saved on this device')};if(file){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file)}else if(note)finish(null);else toast('Add a note or photo first')};
+function addBubble(text,who){const d=document.createElement('div');d.className='chatbubble '+who;d.textContent=text;$('chatlog').appendChild(d);d.scrollIntoView({block:'nearest'})}
+function answer(q){const s=q.toLowerCase();if(/burn|sting|rash|swel/.test(s))return "Pause the product that seems to trigger the reaction and rinse gently. If symptoms are severe, spreading, or involve swelling around your eyes or trouble breathing, get help from an adult and seek medical care promptly.";if(/scrub|exfoliat/.test(s))return "Don't scrub your bumps. Start with gentle cleansing and moisturizer. Avoid adding an exfoliator while your skin is settling, especially if you're already using products with exfoliating ingredients.";if(/sunscreen|spf/.test(s))return "Use broad-spectrum SPF 30 or higher in the morning. Apply enough to cover exposed skin and reapply about every two hours outdoors, and after swimming or sweating.";if(/bump|texture|cheek|milia|fluor/.test(s))return "Tiny bumps can have several causes, so I can't identify them from chat alone. Keep the routine gentle, don't squeeze or scrub, and ask a clinician if they persist or change.";if(/cleanser|wash/.test(s))return "Use lukewarm water and your fingertips for about 20–30 seconds, then rinse. No brush or rough cloth. Stop if it leaves your skin tight or irritated.";if(/moistur/.test(s))return "Apply a thin layer after cleansing and leave it on. Even oily skin can benefit from moisturizer.";return "A good starting point is your simple routine: gentle cleanser, moisturizer, and SPF 30+ in the morning. Tell me what product or skin concern you're asking about and I can help with general guidance."}
+$('sendChat').onclick=()=>{const q=$('chatInput').value.trim();if(!q)return;addBubble(q,'me');$('chatInput').value='';setTimeout(()=>addBubble(answer(q),'bot'),180)};
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('sendChat').click()}});
+$('openChatGPT').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
+$('exportData').onclick=()=>{const data={entries:load('entries',[]),checks:load('checks',{})};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='glowup-journal-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearData').onclick=()=>{if(confirm('Permanently delete your local journal photos, notes, and routine checkmarks?')){localStorage.removeItem('entries');localStorage.removeItem('checks');entries=[];checks={};renderEntries();updateStats();toast('Journal data deleted')}};
+renderEntries();updateStats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

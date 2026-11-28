@@ -1,0 +1,9 @@
+{
+  "name": "GlowUp AI Skincare Journal",
+  "short_name": "GlowUp AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08120e",
+  "theme_color": "#10251d",
+  "description": "A gentle skincare routine and private progress journal."
+}
